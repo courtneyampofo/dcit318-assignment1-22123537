@@ -34,7 +34,7 @@ namespace DCIT318Assignment1
                         RunTicketPriceCalculator();
                         break;
                     case "3":
-                        Console.WriteLine("Triangle Type Identifier coming soon...");
+                        RunTriangleTypeIdentifier();
                         break;
                     case "4":
                         keepRunning = false;
@@ -115,6 +115,49 @@ namespace DCIT318Assignment1
             else
             {
                 Console.WriteLine("\nError: Please enter a valid non-negative age.");
+            }
+        }
+
+        // TASK 3: Triangle Type Identifier
+        static void RunTriangleTypeIdentifier()
+        {
+            Console.WriteLine("--- Triangle Type Identifier ---");
+
+            Console.Write("Enter side 1: ");
+            bool validSide1 = double.TryParse(Console.ReadLine(), out double side1);
+
+            Console.Write("Enter side 2: ");
+            bool validSide2 = double.TryParse(Console.ReadLine(), out double side2);
+
+            Console.Write("Enter side 3: ");
+            bool validSide3 = double.TryParse(Console.ReadLine(), out double side3);
+
+            if (validSide1 && validSide2 && validSide3 && side1 > 0 && side2 > 0 && side3 > 0)
+            {
+                // Verify the Triangle Inequality Theorem
+                if (side1 + side2 > side3 && side1 + side3 > side2 && side2 + side3 > side1)
+                {
+                    if (side1 == side2 && side2 == side3)
+                    {
+                        Console.WriteLine("\nTriangle Type: Equilateral");
+                    }
+                    else if (side1 == side2 || side1 == side3 || side2 == side3)
+                    {
+                        Console.WriteLine("\nTriangle Type: Isosceles");
+                    }
+                    else
+                    {
+                        Console.WriteLine("\nTriangle Type: Scalene");
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("\nError: The given sides do not form a valid triangle.");
+                }
+            }
+            else
+            {
+                Console.WriteLine("\nError: Please enter valid positive numerical lengths for all three sides.");
             }
         }
     }
