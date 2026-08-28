@@ -31,7 +31,7 @@ namespace DCIT318Assignment1
                         RunGradeCalculator();
                         break;
                     case "2":
-                        Console.WriteLine("Ticket Price Calculator coming soon...");
+                        RunTicketPriceCalculator();
                         break;
                     case "3":
                         Console.WriteLine("Triangle Type Identifier coming soon...");
@@ -87,6 +87,34 @@ namespace DCIT318Assignment1
             else
             {
                 Console.WriteLine("\nError: Please enter a valid number between 0 and 100.");
+            }
+        }
+
+        // TASK 2: Ticket Price Calculator
+        static void RunTicketPriceCalculator()
+        {
+            Console.WriteLine("--- Ticket Price Calculator ---");
+            Console.Write("Enter your age: ");
+
+            if (int.TryParse(Console.ReadLine(), out int age) && age >= 0)
+            {
+                int ticketPrice;
+
+                if (age >= 65 || age <= 12)
+                {
+                    ticketPrice = 7;
+                }
+                else
+                {
+                    ticketPrice = 10;
+                }
+
+                Console.WriteLine($"\nAge: {age}");
+                Console.WriteLine($"Ticket Price: GHC{ticketPrice}");
+            }
+            else
+            {
+                Console.WriteLine("\nError: Please enter a valid non-negative age.");
             }
         }
     }
